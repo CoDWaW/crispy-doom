@@ -1000,6 +1000,14 @@ static default_t extra_defaults_list[] =
     CONFIG_VARIABLE_FLOAT(libsamplerate_scale),
 
     //!
+    // [crispy] Lowers the pitch of all sound effects by this many semitones,
+    // similar to DOOM95. Set to 0 to disable. Fractions are allowed
+    // (for example 1.5). Maximum is 24.
+    //
+
+    CONFIG_VARIABLE_FLOAT(snd_lowpitch),
+
+    //!
     // Full path to a directory in which WAD files and dehacked patches
     // can be placed to be automatically loaded on startup. A subdirectory
     // of this directory matching the IWAD name is checked to find the

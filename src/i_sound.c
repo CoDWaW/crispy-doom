@@ -588,5 +588,6 @@ void I_BindSoundVariables(void)
 
     M_BindIntVariable("use_libsamplerate",       &use_libsamplerate);
     M_BindFloatVariable("libsamplerate_scale",   &libsamplerate_scale);
+    M_BindFloatVariable("snd_lowpitch",          &snd_lowpitch);
 }
 

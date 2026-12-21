@@ -81,6 +81,7 @@ static int show_talk = 1; // [crispy] show subtitles by default
 // and causes only a short delay at startup
 int use_libsamplerate = 1;
 float libsamplerate_scale = 1.0f; // [crispy]
+float snd_lowpitch = 2.0f; // [crispy]
 
 char *music_pack_path = NULL;
 char *timidity_cfg_path = NULL;
@@ -329,6 +330,7 @@ void BindSoundVariables(void)
 
     M_BindIntVariable("use_libsamplerate",        &use_libsamplerate);
     M_BindFloatVariable("libsamplerate_scale",    &libsamplerate_scale);
+    M_BindFloatVariable("snd_lowpitch",           &snd_lowpitch);
 
     M_BindIntVariable("gus_ram_kb",               &gus_ram_kb);
     M_BindStringVariable("gus_patch_path",        &gus_patch_path);

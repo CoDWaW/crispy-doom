@@ -23,6 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <assert.h>
+#include <math.h>
 #include "SDL.h"
 
 #ifdef HAVE_LIBSAMPLERATE
@@ -56,6 +57,12 @@ int use_libsamplerate = 1;
 // interpolation, which means the resampling process will not introduce any new
 // clipping. This will also better match vanilla's volume.
 float libsamplerate_scale = 1.0f;
+
+// [crispy] Lower the pitch of all sound effects by this many semitones,
+// like DOOM95 does (0 = off). The sound is simply treated as if it had a
+// lower sample rate when it is converted to the mixer frequency, so the
+// pitch and the duration change together.
+float snd_lowpitch = 2.0f;
 
 
 #ifndef DISABLE_SDL2MIXER
@@ -836,6 +843,20 @@ static boolean CacheSFX(sfxinfo_t *sfxinfo)
     {
         // Invalid sound
         return false;
+    }
+
+    // [crispy] Lower the pitch of all sound effects (DOOM95 style)
+
+    if (snd_lowpitch > 0.0f)
+    {
+        float semitones = snd_lowpitch > 24.0f ? 24.0f : snd_lowpitch;
+
+        samplerate = (int) (samplerate * powf(2.0f, -semitones / 12.0f) + 0.5f);
+
+        if (samplerate < 1)
+        {
+            samplerate = 1;
+        }
     }
 
     // Sample rate conversion
